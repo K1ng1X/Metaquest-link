@@ -1,0 +1,11 @@
+# build artifacts the agent may drop while working
+*.apk
+frame.png
+*.png
+# keep the repo's own scripts/images if you add any under assets/
+!**/assets/**
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

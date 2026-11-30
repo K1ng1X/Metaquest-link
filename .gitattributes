@@ -1,0 +1,6 @@
+# Keep shell scripts LF so the shebang works on macOS/Linux after a Windows checkout.
+*.sh text eol=lf
+# Normalize text; let Git decide the rest.
+* text=auto
+*.png binary
+*.apk binary
