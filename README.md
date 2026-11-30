@@ -23,7 +23,7 @@ so it stays useful no matter what engine you use.
 ## Install (Claude Code)
 
 ```
-/plugin marketplace add K1ng1X/quest-link
+/plugin marketplace add K1ng1X/Metaquest-link
 /plugin install quest-link
 ```
 
