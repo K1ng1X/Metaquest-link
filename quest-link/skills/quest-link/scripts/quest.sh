@@ -7,6 +7,10 @@
 #   QUEST_SERIAL  default device to target, e.g. 192.168.0.100:5555 (optional)
 set -euo pipefail
 
+# On Windows git-bash / MSYS, stop POSIX device paths like /sdcard/... from being
+# rewritten to C:\... when passed to adb shell / push / pull.
+export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
+
 find_adb() {
   if [[ -n "${ADB:-}" && -x "${ADB}" ]]; then echo "$ADB"; return 0; fi
   if command -v adb >/dev/null 2>&1; then command -v adb; return 0; fi
@@ -99,6 +103,27 @@ case "$cmd" in
     echo "wrote $out ($(wc -c < "$out") bytes) — open it to view the headset frame"
     ;;
 
+  clip)
+    # Record the headset view to an mp4 using the on-device hardware H.264 encoder
+    # (low overhead — minimal framerate impact), then pull it. The capture is the
+    # full stereo view (both eyes, lens-distorted); crop to one eye to watch it.
+    secs="${1:-6}"; out="${2:-clip.mp4}"; dev="/sdcard/qlclip.mp4"
+    echo "recording ${secs}s on the headset..."
+    adbc shell screenrecord --time-limit "$secs" --bit-rate 6000000 "$dev"
+    adbc pull "$dev" "$out"
+    adbc shell rm -f "$dev" >/dev/null 2>&1 || true
+    echo "saved $out"
+    if command -v ffmpeg >/dev/null 2>&1; then
+      dir="${out%.*}_frames"; mkdir -p "$dir"
+      # left eye only (left half), 2 frames/sec, for a watchable still sequence
+      ffmpeg -hide_banner -loglevel error -y -i "$out" \
+        -vf "crop=iw/2:ih:0:0,fps=2" "$dir/f%03d.png"
+      echo "left-eye frames -> $dir/"
+    else
+      echo "(install ffmpeg to auto-extract frames; see references/adb-install.md)"
+    fi
+    ;;
+
   logs)
     pkg="${1:?usage: quest.sh logs <pkg> [lines]}"; n="${2:-200}"
     adbc logcat -d -t "$n" | grep -iE "FATAL|AndroidRuntime|Exception|${pkg}" || echo "(no matching lines)"
@@ -133,6 +158,7 @@ quest.sh — drive a Quest / Android XR headset over adb
   push    <local> [remote]    copy a file TO the headset (default /sdcard/Download/)
   pull    <remote> [local]    copy a file FROM the headset
   shot    [out.png]           capture the current headset frame
+  clip    [secs] [out.mp4]    record a clip (hardware encoder, low lag) + extract frames
   logs    <pkg> [lines]       recent crash/package log lines
 
 Env: ADB=/path/to/adb   QUEST_SERIAL=192.168.0.100:5555

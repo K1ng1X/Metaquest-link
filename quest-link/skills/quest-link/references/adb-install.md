@@ -53,6 +53,20 @@ Expand-Archive "$env:USERPROFILE\platform-tools.zip" -DestinationPath "$env:USER
 
 Set `export ADB=<that path>` to use it without a separate install.
 
+## Optional: ffmpeg (only for the `clip` feature)
+
+Recording clips (`quest.sh clip`) pulls an mp4; splitting it into viewable frames needs
+**ffmpeg**. Everything else works without it.
+
+| OS | Command |
+|----|---------|
+| **Windows** | `winget install Gyan.FFmpeg` &nbsp;·&nbsp; or `choco install ffmpeg` &nbsp;·&nbsp; or `scoop install ffmpeg` |
+| **macOS** | `brew install ffmpeg` |
+| **Linux** | `sudo apt install -y ffmpeg` (or your distro's package) |
+
+Confirm with `ffmpeg -version`. (On Windows, a fresh winget install adds it to PATH for new
+shells; the current shell may need to restart first.)
+
 ## First-time headset setup (one time)
 
 1. In the **Meta Horizon** phone app: select the headset → **Headset settings → Developer

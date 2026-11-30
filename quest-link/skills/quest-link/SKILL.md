@@ -14,7 +14,7 @@ view as an image. This skill is device-only — it has **no build system assumpt
 
 - **Can:** install/update an APK, launch an app, force-stop (close) an app, relaunch,
   push/pull files to and from the headset, read live logcat, capture the rendered frame
-  as an image, enable wireless (Wi-Fi) adb.
+  as an image, record a low-lag clip and split it into frames, enable wireless (Wi-Fi) adb.
 - **Cannot:** inject VR head/hand tracking. There is no supported way to simulate 6DoF
   controller input, so the agent cannot "play" a VR game — the human wears the headset.
   The agent drives everything *around* the session (deploy, open/close, watch, read logs).
@@ -88,6 +88,28 @@ This is stills, not video. For smooth live motion on the user's PC monitor, use 
 > and the Meta MCP/dev tooling is available, its camera-based capture gives a true view;
 > otherwise fall back to scrcpy or the headset's own Casting feature.
 
+### Record a clip to watch (low lag)
+
+To watch motion (a test run, a glitch in action) without tanking the headset's framerate,
+record on-device with the **hardware H.264 encoder** — it writes straight to a file, so it's
+far cheaper than live casting — then pull and turn it into frames:
+
+```bash
+adb -s <ip>:5555 shell screenrecord --time-limit 6 --bit-rate 6000000 /sdcard/clip.mp4
+adb -s <ip>:5555 pull /sdcard/clip.mp4 ./clip.mp4
+# the capture is the full STEREO view (both eyes, lens-distorted) — crop to the left eye:
+ffmpeg -i clip.mp4 -vf "crop=iw/2:ih:0:0,fps=2" frames/f%03d.png
+```
+
+Then open the `frames/*.png` in order to watch the clip. `quest.sh clip [secs]` does all of
+this in one step (and extracts the left-eye frames if `ffmpeg` is installed).
+
+Notes: `screenrecord` caps at ~3 min per clip and may warn `unable to configure ... at
+<huge>x<huge>` before falling back to 1280×720 — that's normal (the native per-eye surface is
+too large for the encoder). `ffmpeg` is only needed to split the mp4 into frames; install it
+the same way as adb (see [references/adb-install.md](references/adb-install.md): `winget
+install Gyan.FFmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
+
 ## Step 5 — Read logs live
 
 ```bash
@@ -126,6 +148,7 @@ quest.sh restart <pkg> [activity]    # force-stop then open
 quest.sh push    <local> [remote]    # send a file to the headset
 quest.sh pull    <remote> [local]    # get a file from the headset
 quest.sh shot    [out.png]           # capture a frame
+quest.sh clip    [secs] [out.mp4]    # record a low-lag clip + extract left-eye frames
 quest.sh logs    <pkg> [lines]       # recent logcat for a package
 ```
 

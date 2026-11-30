@@ -13,6 +13,7 @@ so it stays useful no matter what engine you use.
 - **Send files** — push/pull any file to or from the headset over the same link.
 - **Open / close apps** — launch, force-stop, relaunch on command.
 - **See the screen** — capture the current headset frame as an image to check looks / spot bugs.
+- **Record clips** — low-lag on-device recording (hardware encoder) pulled back as frames to watch.
 - **Live logs** — pull recent logcat, filtered to crashes and your package.
 - **Self-setup** — if `adb` isn't installed, the skill tells the agent how to install it
   (see [`adb-install.md`](quest-link/skills/quest-link/references/adb-install.md)).
