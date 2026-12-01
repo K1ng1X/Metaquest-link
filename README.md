@@ -1,25 +1,25 @@
 # quest-link
 
-A plugin that lets an AI assistant drive your **Meta Quest** (or any Android-based XR
-headset) over **Wi-Fi** — install and open apps, send files across, read logs, and see
-what's on the headset while you test. No cable needed once it's set up.
+This lets an AI assistant work with your Meta Quest over Wi-Fi. It can install and open
+apps, close them, send files back and forth, read the logs, and show what's on the headset
+while you test. Once it's set up you don't need a cable.
 
-It only talks to the headset: it sends finished apps and controls them. It doesn't build
-anything, so it works no matter what engine you use.
+It only talks to the headset. It sends finished apps and controls them. It doesn't build
+anything, so it works whatever engine you use.
 
-## What it gives the agent
+One thing it can't do is play a VR game for you. There's no way to fake head and hand
+tracking, so you wear the headset and the assistant handles everything around it: putting
+builds on, opening and closing them, watching, and reading logs.
 
-- **Wireless deploy** — install/update an APK over Wi-Fi, no cable after first setup.
-- **Send files** — push/pull any file to or from the headset over the same link.
-- **Open / close apps** — launch, force-stop, relaunch on command.
-- **See the screen** — capture the current headset frame as an image to check looks / spot bugs.
-- **Record clips** — low-lag on-device recording (hardware encoder) pulled back as frames to watch.
-- **Live logs** — pull recent logcat, filtered to crashes and your package.
-- **Self-setup** — if `adb` isn't installed, the skill tells the agent how to install it
-  (see [`adb-install.md`](quest-link/skills/quest-link/references/adb-install.md)).
+## What it can do
 
-> It **cannot** play a VR game for you — there's no supported way to inject head/hand
-> tracking. You wear the headset; the agent drives everything around the session.
+- Install or update an app over Wi-Fi, with no cable after the first setup.
+- Send files to or from the headset.
+- Open and close apps whenever you ask.
+- Grab a picture of what's on the headset, so the assistant can check how things look or spot a bug.
+- Record a short clip using the headset's own video chip (so it barely touches the frame rate) and pull it back as frames to watch.
+- Read recent logs, filtered down to crashes and your app.
+- Set itself up. If adb isn't installed, it tells the assistant how to get it.
 
 ## Install (Claude Code)
 
@@ -28,48 +28,49 @@ anything, so it works no matter what engine you use.
 /plugin install quest-link
 ```
 
-Then just ask, e.g. *"connect to my Quest wirelessly and reinstall the build"* — the
-`quest-link` skill triggers automatically.
+Then just ask for something like "connect to my Quest wirelessly and reinstall the build",
+and the skill takes over.
 
-Prefer plain skills? Copy `quest-link/skills/quest-link/` into your project's
-`.claude/skills/` (or any skills directory your agent reads).
+If you'd rather use it as a plain skill, copy `quest-link/skills/quest-link/` into your
+project's `.claude/skills/` folder.
 
-## Manual use
+## Using it by hand
 
-Everything is also a one-liner via the helper script:
+Everything is also one line through the helper script:
 
 ```bash
-export QUEST_SERIAL=192.168.0.100:5555     # your headset's IP after going wireless
-quest-link/skills/quest-link/scripts/quest.sh doctor      # find adb, list devices
-quest-link/skills/quest-link/scripts/quest.sh wifi        # enable wireless (USB attached)
-quest-link/skills/quest-link/scripts/quest.sh install app.apk com.your.pkg
-quest-link/skills/quest-link/scripts/quest.sh launch  com.your.pkg
-quest-link/skills/quest-link/scripts/quest.sh push    level.json /sdcard/Download/
-quest-link/skills/quest-link/scripts/quest.sh shot    frame.png
-quest-link/skills/quest-link/scripts/quest.sh logs    com.your.pkg
+export QUEST_SERIAL=192.168.0.100:5555     # your headset's IP once it's wireless
+quest.sh doctor                            # find adb, list devices
+quest.sh wifi                              # turn on wireless (USB plugged in)
+quest.sh install app.apk com.your.app
+quest.sh launch  com.your.app
+quest.sh push    level.json /sdcard/Download/
+quest.sh clip    6                         # record 6 seconds and pull the frames
+quest.sh shot    frame.png
+quest.sh logs    com.your.app
 ```
 
 Run `quest.sh help` for the full list.
 
-## Requirements
+## What you need
 
-- `adb` (Android platform-tools). If missing, the skill installs it — links and per-OS
-  commands are in [`adb-install.md`](quest-link/skills/quest-link/references/adb-install.md).
-- The headset in **Developer Mode** (one-time toggle in the Meta Horizon phone app), with
-  **USB debugging allowed** for the first USB connection.
+- adb (the Android platform-tools). If it's missing, the skill walks the assistant through
+  installing it. The links are in [`adb-install.md`](quest-link/skills/quest-link/references/adb-install.md).
+- Developer Mode turned on for the headset. That's a one-time switch in the Meta Horizon
+  phone app, and you allow USB debugging the first time you plug in.
 
-## Layout
+## How it's laid out
 
 ```
-.claude-plugin/marketplace.json        # lets `/plugin marketplace add` find it
+.claude-plugin/marketplace.json        the file that lets /plugin marketplace add find it
 quest-link/
-  .claude-plugin/plugin.json           # the plugin manifest
+  .claude-plugin/plugin.json           the plugin's details
   skills/quest-link/
-    SKILL.md                           # the instructions the agent follows
-    scripts/quest.sh                   # adb wrapper (connect, install, launch, stop, shot, logs)
-    references/adb-install.md          # how to install adb, per OS, with download links
+    SKILL.md                           what the assistant reads and follows
+    scripts/quest.sh                   the adb helper (connect, install, launch, push, clip, logs)
+    references/adb-install.md          how to install adb, per system
 ```
 
 ## License
 
-MIT — do whatever you like.
+MIT. Do whatever you like with it.
