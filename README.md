@@ -7,9 +7,9 @@ while you test. Once it's set up you don't need a cable.
 It only talks to the headset. It sends finished apps and controls them. It doesn't build
 anything, so it works whatever engine you use.
 
-One thing it can't do is play a VR game for you. There's no way to fake head and hand
-tracking, so you wear the headset and the assistant handles everything around it: putting
-builds on, opening and closing them, watching, and reading logs.
+It can't play the game for you, though. You can't fake head and hand tracking, so you're
+the one wearing the headset and riding. The assistant handles the rest, like getting builds
+on, opening and closing them, watching, and reading the logs.
 
 ## What it can do
 
