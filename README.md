@@ -4,14 +4,7 @@ This lets an AI assistant work with your Meta Quest over Wi-Fi. It can install a
 apps, close them, send files back and forth, read the logs, and show what's on the headset
 while you test. Once it's set up you don't need a cable.
 
-It only talks to the headset. It sends finished apps and controls them. It doesn't build
-anything, so it works whatever engine you use.
-
-It can't play the game for you, though. You can't fake head and hand tracking, so you're
-the one wearing the headset and riding. The assistant handles the rest, like getting builds
-on, opening and closing them, watching, and reading the logs.
-
-## What it can do
+## What it does
 
 - Install or update an app over Wi-Fi, with no cable after the first setup.
 - Send files to or from the headset.
@@ -28,13 +21,13 @@ on, opening and closing them, watching, and reading the logs.
 /plugin install quest-link
 ```
 
-Then just ask for something like "connect to my Quest wirelessly and reinstall the build",
+Then just ask it to "connect to my Quest wirelessly and reinstall the build" (or something similar),
 and the skill takes over.
 
 If you'd rather use it as a plain skill, copy `quest-link/skills/quest-link/` into your
 project's `.claude/skills/` folder.
 
-## Using it by hand
+## Using it by hand (Not needed for anything above)
 
 Everything is also one line through the helper script:
 
@@ -54,10 +47,8 @@ Run `quest.sh help` for the full list.
 
 ## What you need
 
-- adb (the Android platform-tools). If it's missing, the skill walks the assistant through
-  installing it. The links are in [`adb-install.md`](quest-link/skills/quest-link/references/adb-install.md).
-- Developer Mode turned on for the headset. That's a one-time switch in the Meta Horizon
-  phone app, and you allow USB debugging the first time you plug in.
+- adb (the Android platform-tools). The links are in [`adb-install.md`](quest-link/skills/quest-link/references/adb-install.md).
+- Developer Mode turned on for the headset.
 
 ## How it's laid out
 
