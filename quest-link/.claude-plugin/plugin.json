@@ -1,7 +1,7 @@
 {
   "name": "quest-link",
   "version": "0.1.0",
-  "description": "Wireless Meta Quest connector skill for AI coding agents: install/launch/close apps, deploy files over Wi-Fi, read logs, and capture the headset view via adb.",
+  "description": "Let an AI assistant drive your Meta Quest over Wi-Fi: install and open apps, send files across, read logs, and see what's on the headset — no cable needed.",
   "author": { "name": "K1ng1X" },
   "keywords": ["quest", "meta-quest", "vr", "xr", "adb", "android", "wireless", "sideload", "headset"]
 }

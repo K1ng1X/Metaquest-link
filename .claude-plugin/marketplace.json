@@ -2,14 +2,14 @@
   "name": "quest-link",
   "owner": { "name": "K1ng1X" },
   "metadata": {
-    "description": "Wireless connector for driving a Meta Quest / Android XR headset from an AI coding agent.",
+    "description": "Let an AI assistant drive your Meta Quest over Wi-Fi: install and open apps, send files across, read logs, and see what's on the headset — no cable needed.",
     "version": "0.1.0"
   },
   "plugins": [
     {
       "name": "quest-link",
       "source": "./quest-link",
-      "description": "Wireless Meta Quest connector skill for AI coding agents: install/launch/close apps, deploy files over Wi-Fi, read logs, and capture the headset view via adb."
+      "description": "Let an AI assistant drive your Meta Quest over Wi-Fi: install and open apps, send files across, read logs, and see what's on the headset — no cable needed."
     }
   ]
 }

@@ -1,11 +1,11 @@
 # quest-link
 
-A small **Claude Code / AI-agent plugin** for driving a **Meta Quest** (or any
-Android-based XR headset) from the terminal over **USB or Wi-Fi** — so an AI assistant can
-deploy builds, open and close apps, read logs, and *see* the headset view while you test.
+A plugin that lets an AI assistant drive your **Meta Quest** (or any Android-based XR
+headset) over **Wi-Fi** — install and open apps, send files across, read logs, and see
+what's on the headset while you test. No cable needed once it's set up.
 
-It's device-only: it ships finished APKs and controls apps. It does **not** build anything,
-so it stays useful no matter what engine you use.
+It only talks to the headset: it sends finished apps and controls them. It doesn't build
+anything, so it works no matter what engine you use.
 
 ## What it gives the agent
 

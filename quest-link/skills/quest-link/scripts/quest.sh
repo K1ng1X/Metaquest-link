@@ -114,11 +114,16 @@ case "$cmd" in
     adbc shell rm -f "$dev" >/dev/null 2>&1 || true
     echo "saved $out"
     if command -v ffmpeg >/dev/null 2>&1; then
-      dir="${out%.*}_frames"; mkdir -p "$dir"
-      # left eye only (left half), 2 frames/sec, for a watchable still sequence
+      dir="${out%.*}_frames"; rm -rf "$dir"; mkdir -p "$dir"
+      # left eye, ~3fps, and mpdecimate drops near-duplicate (static) frames
       ffmpeg -hide_banner -loglevel error -y -i "$out" \
-        -vf "crop=iw/2:ih:0:0,fps=2" "$dir/f%03d.png"
-      echo "left-eye frames -> $dir/"
+        -vf "crop=iw/2:ih:0:0,fps=3,mpdecimate" -fps_mode vfr "$dir/f%03d.png"
+      # prune near-solid frames (black loading etc.) — they compress to tiny PNGs
+      pruned=0
+      for f in "$dir"/*.png; do [ -e "$f" ] || continue
+        [ "$(wc -c < "$f")" -lt 40000 ] && { rm -f "$f"; pruned=$((pruned+1)); }
+      done
+      echo "left-eye frames -> $dir/ ($(ls "$dir" | wc -l) kept, $pruned near-solid dropped)"
     else
       echo "(install ffmpeg to auto-extract frames; see references/adb-install.md)"
     fi
