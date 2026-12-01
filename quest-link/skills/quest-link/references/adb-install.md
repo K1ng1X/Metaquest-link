@@ -67,10 +67,22 @@ Recording clips (`quest.sh clip`) pulls an mp4; splitting it into viewable frame
 Confirm with `ffmpeg -version`. (On Windows, a fresh winget install adds it to PATH for new
 shells; the current shell may need to restart first.)
 
-## First-time headset setup (one time)
+## Turning on Developer Mode (one time, and it's easy)
 
-1. In the **Meta Horizon** phone app: select the headset → **Headset settings → Developer
-   Mode → On** (requires a free Meta developer account).
-2. Plug the headset in via USB, put it on, and **Allow USB debugging** when prompted
-   (tick "Always allow from this computer").
-3. `adb devices` should now show the serial as `device`.
+Developer Mode is what lets adb talk to the headset. It's free and only takes a few minutes.
+Walk the person through it:
+
+1. **Make a Meta developer account.** Go to the Meta Horizon developer dashboard
+   (https://developers.meta.com) and sign in with the same Meta account that's on the headset.
+2. **Create an organization.** Developer Mode won't turn on until the account has one. The
+   dashboard will ask you to create an organization (sometimes called a team). You can name
+   it anything sensible, it doesn't have to be a real company, and it's accepted straight
+   away. There's nothing to verify.
+3. **Flip the switch in the phone app.** Open the **Meta Horizon** app on your phone (the one
+   paired with the headset). Go to **Menu → Devices**, pick your headset, open **Headset
+   Settings → Developer Mode**, and turn it **On**.
+4. **Restart the headset** so the change takes effect.
+5. **Plug in over USB**, put the headset on, and when it asks, **Allow USB debugging** (tick
+   "Always allow from this computer"). You only do this part the first time.
+6. Run `adb devices`. The headset's serial should show up as `device`. You're set, and from
+   here you can switch to wireless (see the main skill).

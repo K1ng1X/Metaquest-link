@@ -31,8 +31,10 @@ The helper script also finds adb in common SDK locations automatically:
 ## Step 1 — Connect the headset (USB first)
 
 1. Ask the user to plug in via USB and, in the headset, **allow USB debugging** when the
-   prompt appears (Developer Mode must be enabled on the Quest — it is a one-time toggle
-   in the Meta Horizon phone app under the headset's Developer settings).
+   prompt appears. Developer Mode must be on first — if it isn't, walk them through the quick
+   one-time setup in [references/adb-install.md](references/adb-install.md) (make a free
+   developer account, create an organization with any sensible name, flip Developer Mode on
+   in the Meta Horizon phone app).
 2. `adb devices` — the serial should list as `device` (not `unauthorized`).
 
 ## Step 2 — Go wireless (optional but recommended)
